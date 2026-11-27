@@ -126,9 +126,9 @@ export function AstrolabeClock({
         <svg className="dial-svg" viewBox="0 0 260 260" aria-hidden="true">
           <defs>
             <linearGradient id="cinemaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#ffb703" />
-              <stop offset="50%" stopColor="#ff758f" />
-              <stop offset="100%" stopColor="#e63956" />
+              <stop offset="0%" stopColor="#f0b242" />
+              <stop offset="50%" stopColor="#e5879b" />
+              <stop offset="100%" stopColor="#d44358" />
             </linearGradient>
           </defs>
           <circle className="dial-track" cx="130" cy="130" r="116" />

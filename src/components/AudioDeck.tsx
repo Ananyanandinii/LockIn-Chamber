@@ -128,7 +128,7 @@ export function AudioDeck({
           Mic shield
         </button>
         <button type="button" className="tactile-key" onClick={handleBowl}>
-          <span className="key-led" style={{ background: '#ffb703' }} />
+          <span className="key-led" style={{ background: 'var(--amber)' }} />
           Bowl
         </button>
       </div>

@@ -1,13 +1,18 @@
 :root {
-  --bg: #0c0612;
-  --cream: #f8eee7;
-  --muted: #b59eb0;
-  --crimson: #e63956;
-  --coral: #ff758f;
-  --violet: #9d4edd;
-  --amber: #ffb703;
-  --rose: rgba(255, 182, 206, 0.22);
-  --glass: rgba(24, 13, 33, 0.54);
+  --bg: #0b0712;
+  --cream: #f6eee7;
+  --cream-soft: rgba(246, 238, 231, 0.74);
+  --muted: #a191a2;
+  --crimson: #d44358;
+  --crimson-glow: rgba(212, 67, 88, 0.22);
+  --coral: #e5879b;
+  --violet: #8e54bf;
+  --amber: #f0b242;
+  --amber-soft: rgba(240, 178, 66, 0.2);
+  --rose: rgba(240, 195, 205, 0.12);
+  --rose-edge: rgba(255, 225, 235, 0.14);
+  --glass: rgba(18, 11, 26, 0.65);
+  --glass-card: rgba(13, 8, 19, 0.52);
   --mono: "SF Mono", ui-monospace, Menlo, monospace;
   --serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --pixel: "Silkscreen", "Courier New", monospace;
@@ -51,7 +56,7 @@ button {
   inset: 0;
   z-index: 45;
   pointer-events: none;
-  opacity: 0.042;
+  opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -61,7 +66,7 @@ button {
   left: 0;
   right: 0;
   height: 6vh;
-  background: #050208;
+  background: #050308;
   z-index: 60;
   display: flex;
   align-items: center;
@@ -70,18 +75,18 @@ button {
   font: 10px var(--pixel);
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(248, 238, 231, 0.55);
+  color: rgba(246, 238, 231, 0.52);
   transition: transform 1.1s cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 .cinema-bar.top {
   top: 0;
-  border-bottom: 1px solid rgba(255, 182, 206, 0.18);
+  border-bottom: 1px solid var(--rose);
 }
 
 .cinema-bar.bottom {
   bottom: 0;
-  border-top: 1px solid rgba(255, 182, 206, 0.18);
+  border-top: 1px solid var(--rose);
 }
 
 .solaris-app.entered .cinema-bar.top {
@@ -98,7 +103,7 @@ button {
   inset: 0;
   z-index: 50;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 42%, #240d38 0%, #0b0412 68%, #040108 100%);
+  background: radial-gradient(circle at 50% 42%, #200c32 0%, #0b0512 68%, #040108 100%);
   perspective: 850px;
   transition:
     opacity 0.7s ease,
@@ -116,8 +121,8 @@ button {
     to bottom,
     transparent 0px,
     transparent 2px,
-    rgba(0, 0, 0, 0.26) 3px,
-    rgba(0, 0, 0, 0.26) 4px
+    rgba(0, 0, 0, 0.18) 3px,
+    rgba(0, 0, 0, 0.18) 4px
   );
 }
 
@@ -140,8 +145,8 @@ button {
   width: 200%;
   height: 70%;
   background-image:
-    linear-gradient(to right, rgba(255, 117, 143, 0.28) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 183, 3, 0.26) 1px, transparent 1px);
+    linear-gradient(to right, rgba(229, 135, 155, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(240, 178, 66, 0.16) 1px, transparent 1px);
   background-size: 64px 48px;
   pointer-events: none;
 }
@@ -187,23 +192,21 @@ button {
 }
 
 .gate-arch {
-  background: rgba(16, 7, 26, 0.76);
-  border: 2px solid var(--coral);
+  background: rgba(15, 8, 24, 0.8);
+  border: 1px solid var(--coral);
   box-shadow:
-    0 0 0 4px rgba(12, 5, 20, 0.9),
-    0 0 0 6px rgba(255, 183, 3, 0.35),
-    0 0 50px rgba(230, 57, 86, 0.35),
-    inset 0 0 36px rgba(157, 78, 221, 0.22);
-  backdrop-filter: blur(10px);
+    0 16px 44px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 24px rgba(229, 135, 155, 0.12);
+  backdrop-filter: blur(12px);
 }
 
 .gate-arch.amber {
   border-color: var(--amber);
   box-shadow:
-    0 0 0 4px rgba(12, 5, 20, 0.9),
-    0 0 0 6px rgba(255, 117, 143, 0.35),
-    0 0 55px rgba(255, 183, 3, 0.3),
-    inset 0 0 36px rgba(230, 57, 86, 0.2);
+    0 16px 44px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 24px rgba(240, 178, 66, 0.14);
 }
 
 .gate-tag {
@@ -211,17 +214,15 @@ button {
   letter-spacing: 0.22em;
   padding: 5px 14px;
   border-radius: 6px;
-  background: rgba(230, 57, 86, 0.22);
-  border: 1px solid var(--coral);
+  background: rgba(212, 67, 88, 0.18);
+  border: 1px solid rgba(229, 135, 155, 0.35);
   color: var(--amber);
 }
 
 .gate-title {
   font: 700 clamp(24px, 3.8vw, 38px) / 1.2 var(--pixel);
   color: #fff;
-  text-shadow:
-    0 3px 0 #7f1d3a,
-    0 0 22px rgba(255, 117, 143, 0.7);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
 .gate-desc {
@@ -233,21 +234,20 @@ button {
 .gate-terminal {
   width: min(620px, 90vw);
   padding: 38px 42px;
-  background: linear-gradient(165deg, rgba(24, 11, 38, 0.94), rgba(11, 5, 19, 0.96));
-  border: 2px solid var(--amber);
+  background: linear-gradient(165deg, rgba(22, 10, 34, 0.94), rgba(11, 5, 18, 0.96));
+  border: 1px solid var(--amber);
   border-radius: 18px;
   box-shadow:
-    0 0 0 5px #09040e,
-    0 0 0 7px var(--crimson),
-    0 30px 90px rgba(0, 0, 0, 0.9),
-    0 0 65px rgba(255, 183, 3, 0.25);
+    0 24px 64px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 28px rgba(240, 178, 66, 0.14);
 }
 
 .arcade-badge {
   font: 700 11px var(--pixel);
   letter-spacing: 0.24em;
   color: var(--amber);
-  text-shadow: 0 0 12px rgba(255, 183, 3, 0.6);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
 }
 
 .terminal-headline {
@@ -269,45 +269,50 @@ button {
 
 .entry-form input {
   flex: 1;
-  background: #06020b;
-  border: 2px solid rgba(255, 117, 143, 0.5);
+  background: #07030c;
+  border: 1px solid rgba(229, 135, 155, 0.35);
   border-radius: 10px;
   padding: 14px 16px;
   color: #fff;
   font: 13.5px var(--mono);
   outline: none;
   user-select: text;
-  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.85);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .entry-form input:focus {
   border-color: var(--amber);
   box-shadow:
-    0 0 18px rgba(255, 183, 3, 0.35),
-    inset 0 3px 10px rgba(0, 0, 0, 0.85);
+    0 0 0 2px rgba(240, 178, 66, 0.2),
+    inset 0 2px 6px rgba(0, 0, 0, 0.7);
 }
 
 .arcade-start-btn {
-  background: linear-gradient(to bottom, #ff4d6d, #d90429);
+  background: linear-gradient(to bottom, #d44358, #b82b40);
   color: #fff;
-  border: 2px solid #ffb3c1;
+  border: 1px solid rgba(255, 200, 210, 0.3);
   border-radius: 10px;
   padding: 14px 22px;
   font: 700 11.5px var(--pixel);
   letter-spacing: 0.12em;
   cursor: pointer;
   box-shadow:
-    0 6px 0 #6b0518,
-    0 14px 28px rgba(230, 57, 86, 0.5);
-  transition: transform 0.07s, box-shadow 0.07s;
+    0 4px 0 #6e1524,
+    0 10px 20px rgba(0, 0, 0, 0.4);
+  transition: transform 0.07s, box-shadow 0.07s, background-color 0.2s;
   white-space: nowrap;
 }
 
+.arcade-start-btn:hover {
+  background: linear-gradient(to bottom, #dd4c61, #c13146);
+}
+
 .arcade-start-btn:active {
-  transform: translateY(5px);
+  transform: translateY(3px);
   box-shadow:
-    0 1px 0 #6b0518,
-    0 4px 12px rgba(230, 57, 86, 0.4);
+    0 1px 0 #6e1524,
+    0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
 .scroll-hud {
@@ -322,16 +327,17 @@ button {
   font: 700 10.5px var(--pixel);
   letter-spacing: 0.18em;
   color: var(--amber);
-  background: rgba(10, 4, 16, 0.8);
-  border: 1px solid rgba(255, 183, 3, 0.35);
+  background: rgba(12, 6, 18, 0.85);
+  border: 1px solid rgba(240, 178, 66, 0.25);
   padding: 8px 18px;
   border-radius: 99px;
+  backdrop-filter: blur(10px);
 }
 
 .scroll-pill-bar {
   width: 90px;
   height: 6px;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.1);
   border-radius: 99px;
   overflow: hidden;
 }
@@ -351,6 +357,12 @@ button {
   cursor: pointer;
   letter-spacing: 0.12em;
   text-decoration: underline;
+  opacity: 0.85;
+  transition: opacity 0.2s;
+}
+
+.skip-intro-btn:hover {
+  opacity: 1;
 }
 
 /* ================= MAIN GLASSMORPHIC WORKSPACE ================= */
@@ -400,9 +412,7 @@ button {
   align-items: center;
   gap: 12px;
   color: #fff6e5;
-  text-shadow:
-    0 2px 0 #7f1d3a,
-    0 0 18px rgba(255, 183, 3, 0.55);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
 }
 
 .crown-gem {
@@ -411,8 +421,8 @@ button {
   background: var(--amber);
   transform: rotate(45deg);
   box-shadow:
-    0 0 12px var(--amber),
-    0 0 22px var(--crimson);
+    0 0 8px var(--amber),
+    0 0 14px var(--crimson-glow);
 }
 
 .goal {
@@ -421,6 +431,11 @@ button {
   gap: 10px;
   border-bottom: 1px solid var(--rose);
   padding: 4px 6px;
+  transition: border-color 0.2s;
+}
+
+.goal:focus-within {
+  border-bottom-color: var(--amber);
 }
 
 .goal input {
@@ -460,15 +475,15 @@ button {
 
 .capsule {
   pointer-events: auto;
-  width: 244px;
+  width: 248px;
   max-height: 78vh;
   background: var(--glass);
   border: 1px solid var(--rose);
-  backdrop-filter: blur(18px);
+  backdrop-filter: blur(20px);
   box-shadow:
-    0 28px 70px rgba(0, 0, 0, 0.5),
-    inset 0 0 44px rgba(255, 182, 206, 0.07);
-  padding: 18px 20px 20px;
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 var(--rose-edge);
+  padding: 22px 20px 20px;
   display: flex;
   flex-direction: column;
   gap: 13px;
@@ -477,13 +492,13 @@ button {
 }
 
 .capsule.left {
-  border-radius: 130px 130px 34px 34px / 105px 105px 34px 34px;
-  padding-top: 42px;
+  border-radius: 30px 30px 22px 22px;
+  padding-top: 24px;
 }
 
 .capsule.right {
-  border-radius: 34px 34px 120px 34px / 34px 34px 120px 34px;
-  padding-bottom: 30px;
+  border-radius: 22px 22px 30px 30px;
+  padding-bottom: 24px;
 }
 
 .cap-label {
@@ -539,9 +554,9 @@ button {
   width: 40px;
   height: 72px;
   border-radius: 20px;
-  background: linear-gradient(#100818, #1f1229);
+  background: linear-gradient(#0e0716, #180d22);
   border: 1px solid var(--rose);
-  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.65);
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.7);
 }
 
 .rk-thumb {
@@ -551,10 +566,10 @@ button {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #4f3360, #231430);
+  background: radial-gradient(circle at 35% 30%, #3e284e, #1a0e24);
   box-shadow:
-    0 5px 9px rgba(0, 0, 0, 0.55),
-    inset 0 1px 1px rgba(255, 255, 255, 0.28);
+    0 4px 8px rgba(0, 0, 0, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
   transition:
     transform 0.45s cubic-bezier(0.34, 1.75, 0.5, 1),
     background 0.3s,
@@ -567,11 +582,11 @@ button {
 
 .rocker.on .rk-thumb {
   transform: translateY(-32px);
-  background: radial-gradient(circle at 35% 30%, #ff8fa3, #a3243f);
+  background: radial-gradient(circle at 35% 30%, #e5879b, #932238);
   box-shadow:
-    0 0 18px rgba(230, 57, 86, 0.65),
-    0 5px 9px rgba(0, 0, 0, 0.5),
-    inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    0 0 12px rgba(212, 67, 88, 0.45),
+    0 4px 8px rgba(0, 0, 0, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
 }
 
 .vol-fader {
@@ -580,7 +595,7 @@ button {
   width: 76px;
   height: 4px;
   border-radius: 99px;
-  background: rgba(255, 182, 206, 0.18);
+  background: rgba(255, 255, 255, 0.1);
   outline: none;
   cursor: pointer;
 }
@@ -591,7 +606,7 @@ button {
   height: 11px;
   border-radius: 50%;
   background: var(--coral);
-  box-shadow: 0 0 8px var(--crimson);
+  box-shadow: 0 0 6px rgba(229, 135, 155, 0.5);
   cursor: pointer;
 }
 
@@ -619,7 +634,7 @@ button {
 }
 
 .vticks line {
-  stroke: rgba(248, 238, 231, 0.22);
+  stroke: rgba(246, 238, 231, 0.18);
   stroke-width: 1.2;
   transition: stroke 0.15s;
 }
@@ -635,11 +650,11 @@ button {
   width: 66px;
   height: 66px;
   border-radius: 50%;
-  background: conic-gradient(from 220deg, #38254a, #150d1f, #38254a, #150d1f, #38254a);
-  border: 1px solid rgba(255, 182, 206, 0.42);
+  background: conic-gradient(from 220deg, #2b1c3b, #120b1b, #2b1c3b, #120b1b, #2b1c3b);
+  border: 1px solid var(--rose);
   box-shadow:
-    0 8px 18px rgba(0, 0, 0, 0.55),
-    inset 0 1px 2px rgba(255, 255, 255, 0.22);
+    0 6px 16px rgba(0, 0, 0, 0.5),
+    inset 0 1px 2px rgba(255, 255, 255, 0.16);
   cursor: ns-resize;
   outline: none;
 }
@@ -652,7 +667,7 @@ button {
   height: 11px;
   background: var(--amber);
   border-radius: 2px;
-  box-shadow: 0 0 8px var(--amber);
+  box-shadow: 0 0 6px var(--amber);
   transform-origin: 50% 27px;
   transform: translateX(-50%) rotate(-40deg);
 }
@@ -688,16 +703,16 @@ button {
   height: 92px;
   min-height: 92px;
   flex: none;
-  border-radius: 46px 46px 46px 18px;
+  border-radius: 20px;
   background: radial-gradient(
     circle at 30% 22%,
-    rgba(255, 182, 206, 0.17),
-    rgba(18, 9, 27, 0.6)
+    rgba(235, 185, 198, 0.1),
+    rgba(15, 8, 22, 0.65)
   );
   border: 1px solid var(--rose);
   box-shadow:
-    inset 0 0 30px rgba(157, 78, 221, 0.2),
-    0 8px 20px rgba(0, 0, 0, 0.4);
+    inset 0 0 20px rgba(142, 84, 191, 0.12),
+    0 6px 16px rgba(0, 0, 0, 0.35);
   touch-action: none;
   cursor: crosshair;
   overflow: hidden;
@@ -717,16 +732,16 @@ button {
 }
 
 .orb.escaped {
-  border-color: rgba(255, 183, 3, 0.45);
+  border-color: rgba(240, 178, 66, 0.35);
   box-shadow:
-    inset 0 0 36px rgba(255, 183, 3, 0.14),
-    0 8px 20px rgba(0, 0, 0, 0.4);
+    inset 0 0 24px rgba(240, 178, 66, 0.1),
+    0 6px 16px rgba(0, 0, 0, 0.35);
   cursor: pointer;
 }
 
 .orb.escaped::after {
   content: "roaming · tap to recall";
-  color: rgba(255, 214, 150, 0.72);
+  color: rgba(240, 178, 66, 0.75);
   opacity: 0.85;
 }
 
@@ -744,8 +759,8 @@ button {
   background: radial-gradient(
     circle,
     #fff 0,
-    #ffb703 32%,
-    rgba(255, 117, 143, 0.3) 62%,
+    var(--amber) 32%,
+    rgba(229, 135, 155, 0.28) 62%,
     transparent 72%
   );
   transform: translate(-50%, -50%);
@@ -771,13 +786,13 @@ button {
   background: radial-gradient(
     circle,
     #fff 0,
-    #ffb703 34%,
-    rgba(255, 117, 143, 0.45) 64%,
+    var(--amber) 34%,
+    rgba(229, 135, 155, 0.4) 64%,
     transparent 76%
   );
   box-shadow:
-    0 0 18px rgba(255, 183, 3, 0.75),
-    0 0 38px rgba(255, 117, 143, 0.38);
+    0 0 14px rgba(240, 178, 66, 0.65),
+    0 0 28px rgba(229, 135, 155, 0.28);
   will-change: transform;
   touch-action: none;
   cursor: grab;
@@ -796,7 +811,7 @@ button {
 }
 
 .tactile-key {
-  background: #231730;
+  background: #1a1124;
   border: 1px solid var(--rose);
   border-radius: 99px;
   padding: 9px 6px;
@@ -805,11 +820,12 @@ button {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 4px 0 #100917;
+  box-shadow: 0 3px 0 #0b0610;
   transition:
     transform 0.07s,
     box-shadow 0.07s,
-    background 0.2s;
+    background-color 0.2s,
+    border-color 0.2s;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -817,12 +833,12 @@ button {
 }
 
 .tactile-key:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 #100917;
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0b0610;
 }
 
 .tactile-key.on {
-  background: #401a38;
+  background: #34152a;
   border-color: var(--crimson);
 }
 
@@ -830,12 +846,12 @@ button {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #4a3856;
+  background: #3f2f49;
 }
 
 .tactile-key.on .key-led {
   background: var(--crimson);
-  box-shadow: 0 0 8px var(--crimson);
+  box-shadow: 0 0 6px var(--crimson);
 }
 
 /* ================= SOLAR ECLIPSE ASTROLABE CENTER ================= */
@@ -853,7 +869,7 @@ button {
 }
 
 .dur-btn {
-  padding: 6px 13px;
+  padding: 6px 14px;
   border-radius: 99px;
   border: 1px solid transparent;
   background: transparent;
@@ -861,13 +877,17 @@ button {
   font: 600 11px var(--mono);
   letter-spacing: 0.1em;
   cursor: pointer;
-  transition: all 0.3s;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.dur-btn:hover {
+  color: var(--cream);
 }
 
 .dur-btn.active {
   border-color: var(--rose);
   color: var(--cream);
-  background: rgba(230, 57, 86, 0.18);
+  background: rgba(212, 67, 88, 0.18);
 }
 
 .astrolabe {
@@ -882,9 +902,9 @@ button {
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(255, 183, 3, 0.26) 0%,
-    rgba(230, 57, 86, 0.22) 48%,
-    rgba(157, 78, 221, 0) 74%
+    rgba(240, 178, 66, 0.18) 0%,
+    rgba(212, 67, 88, 0.12) 48%,
+    rgba(142, 84, 191, 0) 74%
   );
   filter: blur(14px);
   animation: coronaPulse 6s ease-in-out infinite alternate;
@@ -912,7 +932,7 @@ button {
 
 .rings * {
   fill: none;
-  stroke: rgba(255, 209, 102, 0.32);
+  stroke: rgba(240, 178, 66, 0.22);
   stroke-width: 0.85;
 }
 
@@ -938,7 +958,7 @@ button {
 }
 
 .rings .sun-ray {
-  stroke: rgba(255, 183, 3, 0.42);
+  stroke: rgba(240, 178, 66, 0.36);
   stroke-width: 1.1;
 }
 
@@ -953,33 +973,33 @@ button {
 
 .dial-track {
   fill: none;
-  stroke: rgba(255, 209, 102, 0.12);
+  stroke: rgba(240, 178, 66, 0.1);
   stroke-width: 2.5;
 }
 
 .dial-arc {
   fill: none;
   stroke: url(#cinemaGrad);
-  stroke-width: 4;
+  stroke-width: 3.5;
   stroke-linecap: round;
   transition: stroke-dashoffset 0.5s linear;
-  filter: drop-shadow(0 0 8px rgba(255, 183, 3, 0.55));
+  filter: drop-shadow(0 0 6px rgba(240, 178, 66, 0.38));
 }
 
 .dial-head {
   fill: var(--amber);
-  filter: drop-shadow(0 0 10px var(--amber));
+  filter: drop-shadow(0 0 6px var(--amber));
 }
 
 .eclipse {
   position: absolute;
   inset: 25%;
   border-radius: 50%;
-  background: radial-gradient(circle at 38% 32%, #23122b, #07030b 75%);
+  background: radial-gradient(circle at 38% 32%, #190e21, #07030b 78%);
   box-shadow:
-    0 0 0 1px rgba(255, 209, 102, 0.34),
-    0 0 42px rgba(255, 183, 3, 0.26),
-    inset 0 0 24px rgba(255, 183, 3, 0.16);
+    0 0 0 1px rgba(240, 178, 66, 0.22),
+    0 0 32px rgba(240, 178, 66, 0.14),
+    inset 0 0 24px rgba(240, 178, 66, 0.08);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -990,7 +1010,7 @@ button {
 
 .dial-status {
   font: 9.5px var(--mono);
-  letter-spacing: 0.3em;
+  letter-spacing: 0.28em;
   color: var(--amber);
 }
 
@@ -1005,7 +1025,7 @@ button {
 }
 
 .dial-digits.overtime {
-  color: #ffd166;
+  color: var(--amber);
 }
 
 .center-quote {
@@ -1033,16 +1053,20 @@ button {
   letter-spacing: 0.14em;
   cursor: pointer;
   box-shadow:
-    0 5px 0 #8f192d,
-    0 12px 24px rgba(230, 57, 86, 0.35);
-  transition: transform 0.08s, box-shadow 0.08s;
+    0 4px 0 #7e1a2b,
+    0 10px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.08s, box-shadow 0.08s, background-color 0.2s;
+}
+
+.mech-btn:hover {
+  background: #dd4c61;
 }
 
 .mech-btn:active {
-  transform: translateY(4px);
+  transform: translateY(3px);
   box-shadow:
-    0 1px 0 #8f192d,
-    0 4px 10px rgba(230, 57, 86, 0.3);
+    0 1px 0 #7e1a2b,
+    0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
 .btn-reset {
@@ -1054,7 +1078,13 @@ button {
   font: 11px var(--mono);
   letter-spacing: 0.14em;
   cursor: pointer;
-  transition: transform 0.08s;
+  transition: transform 0.08s, color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.btn-reset:hover {
+  color: var(--cream);
+  border-color: var(--rose-edge);
+  background: rgba(255, 255, 255, 0.03);
 }
 
 .btn-reset:active {
@@ -1072,6 +1102,11 @@ button {
   font: italic 14px var(--serif);
   outline: none;
   user-select: text;
+  transition: border-color 0.2s;
+}
+
+.vault-form input:focus {
+  border-bottom-color: var(--amber);
 }
 
 .vault-list {
@@ -1088,9 +1123,16 @@ button {
   align-items: center;
   justify-content: space-between;
   padding: 8px 10px;
-  border-radius: 10px;
-  background: rgba(10, 5, 15, 0.45);
+  border-radius: 8px;
+  background: var(--glass-card);
+  border: 1px solid rgba(255, 255, 255, 0.04);
   font-size: 13px;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.vault-item:hover {
+  background: rgba(24, 16, 34, 0.6);
+  border-color: var(--rose);
 }
 
 .vault-item span {
@@ -1114,6 +1156,12 @@ button {
   font-size: 16px;
   cursor: pointer;
   padding-left: 8px;
+  opacity: 0.7;
+  transition: opacity 0.15s;
+}
+
+.vault-del:hover {
+  opacity: 1;
 }
 
 .cam-modes {
@@ -1131,11 +1179,16 @@ button {
   font: 700 10px var(--mono);
   letter-spacing: 0.12em;
   cursor: pointer;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s;
+}
+
+.cam-mode-btn:hover {
+  color: var(--cream);
 }
 
 .cam-mode-btn.active {
-  background: rgba(230, 57, 86, 0.22);
-  border-color: var(--crimson);
+  background: rgba(212, 67, 88, 0.18);
+  border-color: rgba(212, 67, 88, 0.45);
   color: var(--cream);
 }
 
@@ -1143,10 +1196,11 @@ button {
   width: 100%;
   aspect-ratio: 16 / 10;
   max-height: 120px;
-  border-radius: 50px 50px 50px 14px;
+  border-radius: 14px;
   overflow: hidden;
   background: #07040a;
   border: 1px solid var(--rose);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.7);
   display: none;
 }
 
@@ -1173,18 +1227,18 @@ button {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #5a4866;
+  background: #4e3e57;
   margin-right: 7px;
 }
 
 .p-dot.present {
   background: #34d399;
-  box-shadow: 0 0 8px #34d399;
+  box-shadow: 0 0 6px rgba(52, 211, 153, 0.6);
 }
 
 .p-dot.away {
   background: var(--amber);
-  box-shadow: 0 0 8px var(--amber);
+  box-shadow: 0 0 6px var(--amber);
 }
 
 /* ================= LEDGER ================= */
@@ -1197,6 +1251,10 @@ button {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
+  padding: 6px 20px;
+  border-radius: 99px;
+  background: rgba(14, 8, 20, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.04);
 }
 
 .ledger span {
@@ -1224,7 +1282,7 @@ button {
     flex: none;
     width: min(360px, 94vw);
     max-height: none;
-    border-radius: 28px !important;
+    border-radius: 24px !important;
     padding: 18px 20px !important;
   }
 }
