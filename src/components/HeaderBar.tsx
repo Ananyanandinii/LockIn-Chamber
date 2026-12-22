@@ -8,6 +8,17 @@ export function HeaderBar({ goal, drifts, onGoalChange }: HeaderBarProps) {
   return (
     <header className="header">
       <div className="brand">
+        <a
+          href="#top"
+          className="navbar-logo-link"
+          aria-label="Scroll to top"
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        >
+          <img src="/assets/logo.jpg" alt="SOLARIS logo" className="navbar-logo" />
+        </a>
         <div className="crown-gem" />
         SOLARIS
       </div>

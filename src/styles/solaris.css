@@ -415,6 +415,34 @@ button {
     0 0 22px var(--crimson);
 }
 
+.navbar-logo-link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.navbar-logo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 4px;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.navbar-logo-link:hover .navbar-logo {
+  transform: scale(1.06);
+  filter: brightness(1.12);
+}
+
+@media (max-width: 900px) {
+  .navbar-logo {
+    height: 32px;
+  }
+}
+
 .goal {
   display: flex;
   align-items: center;
